@@ -91,7 +91,7 @@ yarn add @shopify/react-native-skia
 * react-native-code-push: 热更库,appcenter是收费的。可搭建私有服务
 * [@code-push-next/react-native-code-push](https://github.com/codemagic-ci-cd/react-native-code-push): 到rn0.82已停止维护
 * [@codemagic/react-native-patch](https://github.com/codemagic-ci-cd/codemagic-patch): @code-push-next/react-native-code-push的新版
-* @revopush/react-native-code-push: 用的人也不少支持expo
+* @revopush/react-native-code-push 或 @bravemobile/react-native-code-push: 用的人也不少支持expo
 * cpcn-react-native: [codepush中国](http://code-push.cn/docs/1010.htm) 
 * @sentry/react-native: 用于错误及监控平台,配置有些复杂,而且需注册账户,独立开发小项目免费
 * react-native-i18n: 多语言库，6年未更新
