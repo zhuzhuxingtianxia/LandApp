@@ -89,6 +89,8 @@ yarn add @shopify/react-native-skia
 * @sdcx/keyboard-insets: 键盘处理库
 * react-native-update: 热更库, [收费](https://pushy.reactnative.cn/docs/getting-started)
 * react-native-code-push: 热更库,appcenter是收费的。可搭建私有服务
+* [@code-push-next/react-native-code-push](https://github.com/codemagic-ci-cd/react-native-code-push): 到rn0.82已停止维护
+* @codemagic/react-native-patch: @code-push-next/react-native-code-push的新版
 * cpcn-react-native: [codepush中国](http://code-push.cn/docs/1010.htm) 
 * @sentry/react-native: 用于错误及监控平台,配置有些复杂,而且需注册账户,独立开发小项目免费
 * react-native-i18n: 多语言库，6年未更新
