@@ -3,6 +3,10 @@ react-native0.76.5
 
 ## 常用库
 
+* react-native-foldable-kit: 推荐。ios和Android折叠屏处理。需要分栏、避让折痕、识别悬停姿态
+* react-native-reserved-regions: ios和Android折叠屏处理，目前下载量最多
+* @hecom/react-native-foldable: 无原生依赖，纯js根据屏幕尺寸判断
+* react-native-iphone-duo: 仅iOS折叠屏 支持
 * @react-navigation/native
 ```
 yarn add @react-navigation/native
