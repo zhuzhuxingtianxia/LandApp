@@ -1,4 +1,5 @@
 #import "AppDelegate.h"
+#import "SceneDelegate.h"
 #import <CodePush/CodePush.h>
 #import <React/RCTBundleURLProvider.h>
 
@@ -17,7 +18,6 @@
 
       NSLog(@"[AppDelegate] SceneDelegate class = %@",
             cls ? NSStringFromClass(cls) : @"NIL");
-  
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
 
@@ -36,14 +36,54 @@
 #endif
 }
 
-#pragma mark - UISceneSession lifecycle
+/*
+ // Scene 两种方式
+ // info.plist 静态配置， 不走application(_:configurationForConnecting:options:)
+ <key>UIApplicationSceneManifest</key>
+ <dict>
+     <key>UIApplicationSupportsMultipleScenes</key>
+     <false/>
+     <key>UISceneConfigurations</key>
+     <dict>
+         <key>UIWindowSceneSessionRoleApplication</key>
+         <array>
+             <dict>
+                 <key>UISceneConfigurationName</key>
+                 <string>Default Configuration</string>
+                 <key>UISceneClassName</key>
+                 <string>UIWindowScene</string>
+                 <key>UISceneDelegateClassName</key>
+                 <string>SceneDelegate</string>
+             </dict>
+         </array>
+     </dict>
+ </dict>
+ 
+ // 方式二: 动态配置 走application(_:configurationForConnecting:options:)
+ <key>UIApplicationSceneManifest</key>
+ <dict>
+     <key>UIApplicationSupportsMultipleScenes</key>
+     <false/>
+    // 不配置 UISceneConfigurations
+    // <key>UISceneConfigurations</key>
+ </dict>
+ */
 
+#pragma mark - UISceneSession lifecycle
 
 - (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options {
     // Called when a new scene session is being created.
     // Use this method to select a configuration to create the new scene with.
-  NSLog(@"[AppDelegate] configurationForConnectingSceneSession");
-    return [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+    UISceneConfiguration *config = connectingSceneSession.configuration;
+    NSLog(@"[AppDelegate] configurationForConnectingSceneSession %@", config ? config.name : @"-");
+    
+    UISceneConfiguration *configuration = [UISceneConfiguration configurationWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+    if(!configuration){
+      configuration = [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+      configuration.delegateClass = [SceneDelegate class];
+    }
+    
+    return configuration;
 }
 
 
