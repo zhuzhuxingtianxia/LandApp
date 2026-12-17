@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { useMemo, Suspense, useEffect, useReducer } from 'react';
 import { Provider } from '@utils/context';
 import RootStack from './RootStack';
@@ -12,8 +13,8 @@ const Launch = () => {
           <Enty />
       </Suspense>
     </Provider>
-  )
-}
+  );
+};
 
 function Loading() {
   return (

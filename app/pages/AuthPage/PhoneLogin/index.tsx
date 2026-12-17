@@ -12,16 +12,16 @@ const PhoneLogin = (props: any) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-
-  }, [])
+    console.log('PhoneLogin');
+  }, []);
 
   const onPress = () => {
     navigation.navigate('auth.PhoneCode', { key: '006600' });
-  }
+  };
 
   const onLogin = () => {
-    dispatch({ type: 'AUTH_LOGIN', payload: { token: 'hasToken' } })
-  }
+    dispatch({ type: 'AUTH_LOGIN', payload: { token: 'hasToken' } });
+  };
 
   return (
     <View style={styles.box}>

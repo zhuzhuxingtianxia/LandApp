@@ -10,21 +10,21 @@ import RootStack from './RootStack';
 import { AuthStack } from '../AuthPage/Screens';
 
 const Enty = () => {
-    
+
     const {token, userGuide} = useSelector((state: any) => state);
 
     const Page = useMemo(() => {
-      let Com = <Guide />
+      let Com = <Guide />;
       if(userGuide) {
-        Com = token ? <RootStack />: <AuthStack />;
+        Com = token ? <RootStack /> : <AuthStack />;
       }
       return Com;
-    },[token, userGuide])
+    },[token, userGuide]);
 
     return (
-      // <RootStack />
-      Page 
-    )
-}
+      // <Guide />
+      Page
+    );
+};
 
 export default Enty;

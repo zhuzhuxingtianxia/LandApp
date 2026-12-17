@@ -8,6 +8,7 @@ import MainScreens from '../MainPage/Screens';
 import MyScreens from '../MyPage/Screens';
 import Main from '../Main';
 import AuthScreens from '../AuthPage/Screens';
+import { Rect } from 'react-native-svg';
 
 const Stack = createNativeStackNavigator();
 
@@ -17,19 +18,22 @@ const Screens = [
   ...MyScreens
 ]
 
-const RootStack = ({initialRouteName='Main'}) => {
+const RootStack = ({initialRouteName = 'Main'}) => {
+  React.useEffect(() => {
+    console.log('RootStack');
+  },[]);
   return (
     <Stack.Navigator
       initialRouteName={initialRouteName}
       screenOptions={bar_config_base as any}
     >
-      <Stack.Screen name="Main" component={Main} 
+      <Stack.Screen name="Main" component={Main}
         options={bar_config_hide as any}
       />
       {
         Screens.map((item, index) => {
           return (
-            <Stack.Screen 
+            <Stack.Screen
               key={index}
               name={item.name}
               component={item.component}

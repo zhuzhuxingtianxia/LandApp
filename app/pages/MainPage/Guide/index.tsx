@@ -10,13 +10,17 @@ import { useDispatch } from '@/utils/context';
 const Guide = (props: any) => {
     const navigation = useNavigation<any>();
     const dispatch = useDispatch();
+    React.useEffect(() => {
+        console.log('引导页');
+    },[]);
+
     const onPress = () => {
         dispatch({type: 'SET_FIRST_INSTALL', payload: {userGuide: true}});
-    }
+    };
 
     const onPressAgain = () => {
         // navigation.push('auth.PhoneCode');
-    }
+    };
 
     return (
         <View style={styles.box}>
@@ -31,14 +35,14 @@ const Guide = (props: any) => {
                 </TouchableOpacity>
             </View>
         </View>
-    )
-}
+    );
+};
 
 const styles = StyleSheet.create({
     box: {
         flex: 1,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     h2box: {
         marginTop: 30,
@@ -58,6 +62,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#0C59FF',
     },
-})
+});
 
 export default Guide;

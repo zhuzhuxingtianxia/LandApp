@@ -1,4 +1,14 @@
 PODS:
+  - AMapFoundation (1.8.2)
+  - AMapLocation (2.9.0):
+    - AMapFoundation (>= 1.7.0)
+  - AMapNavi (10.0.900):
+    - AMapFoundation (>= 1.8.2)
+  - AMapSearch (9.7.4):
+    - AMapFoundation (>= 1.8.0)
+  - AMapTrack (1.4.2):
+    - AMapFoundation (>= 1.6.4)
+    - AMapLocation (>= 2.6.7)
   - Base64 (1.1.2)
   - boost (1.84.0)
   - BVLinearGradient (2.8.3):
@@ -1317,7 +1327,34 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - react-native-amap3d (0.0.35):
+    - AMapLocation (~> 2.9.0)
+    - AMapNavi (~> 10.0.8)
+    - AMapSearch (~> 9.7.0)
+    - AMapTrack (~> 1.4.2)
+    - React-Core
   - react-native-blur (4.4.1):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.01.01.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
+  - react-native-image-picker (7.2.3):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1960,7 +1997,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNScreens (4.5.0):
+  - RNScreens (4.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1981,9 +2018,9 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNScreens/common (= 4.5.0)
+    - RNScreens/common (= 4.6.0)
     - Yoga
-  - RNScreens/common (4.5.0):
+  - RNScreens/common (4.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2096,7 +2133,9 @@ DEPENDENCIES:
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
+  - "react-native-amap3d (from `../node_modules/@xlbjs/react-native-amap3d`)"
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
+  - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-video (from `../node_modules/react-native-video`)
   - react-native-webview (from `../node_modules/react-native-webview`)
@@ -2141,6 +2180,11 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git:
+    - AMapFoundation
+    - AMapLocation
+    - AMapNavi
+    - AMapSearch
+    - AMapTrack
     - Base64
     - JWT
     - lottie-ios
@@ -2230,8 +2274,12 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon"
   React-microtasksnativemodule:
     :path: "../node_modules/react-native/ReactCommon/react/nativemodule/microtasks"
+  react-native-amap3d:
+    :path: "../node_modules/@xlbjs/react-native-amap3d"
   react-native-blur:
     :path: "../node_modules/@react-native-community/blur"
+  react-native-image-picker:
+    :path: "../node_modules/react-native-image-picker"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-video:
@@ -2316,6 +2364,11 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
+  AMapFoundation: 9885c48fc3a78fdfb84a0299a2293e56ea3c9fec
+  AMapLocation: f5eb11e11c62f0f599f80b578eec8a1f70deb985
+  AMapNavi: fceb4715f9a3b5a25f330facebee2aa2bdba42dd
+  AMapSearch: a30e89212f55a867ac951ce71f800313cd54ad0a
+  AMapTrack: e95862d44af9c7fd0cc755b7a96622f35bf3764c
   Base64: cecfb41a004124895a7bcee567a89bae5a89d49b
   boost: 1dca942403ed9342f98334bf4c3621f011aa7946
   BVLinearGradient: 880f91a7854faff2df62518f0281afb1c60d49a3
@@ -2359,7 +2412,9 @@ SPEC CHECKSUMS:
   React-logger: 697873f06b8ba436e3cddf28018ab4741e8071b6
   React-Mapbuffer: c174e11bdea12dce07df8669d6c0dc97eb0c7706
   React-microtasksnativemodule: 8a80099ad7391f4e13a48b12796d96680f120dc6
+  react-native-amap3d: 7e7d726f8cec17522ec354b56f461bbbecc3eff2
   react-native-blur: 28b0a731ed804bed3e88757c2414305896e6b47e
+  react-native-image-picker: e7331948589e764ecd5a9c715c3fc14d4e6187e6
   react-native-safe-area-context: 782fec0553f14a630a2bac87b116e512a9f35500
   react-native-video: 3f1ac0be67205b295eb6026532749807c1a24df0
   react-native-webview: ce6e24111244cea3b9cefbb65d8c32ad0a0c7b45
@@ -2398,7 +2453,7 @@ SPEC CHECKSUMS:
   RNKeyboardInsets: 6ee86e3c737e70a9f473033630fa20a8df426a4e
   RNPermissions: 372f12a7dc601d009f4116c5aae3ff739976e7ec
   RNReanimated: 9ee6347ca0aa3cf78cae715455e781728ae142e2
-  RNScreens: b02af14099030cc1e63f74f2791574e909fc1541
+  RNScreens: e7fb913da559b9b2fe6c2f49828bedb061914abd
   RNSVG: ea3e35f0375ac20449384fa89ce056ee0e0690ee
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
