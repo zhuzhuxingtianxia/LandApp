@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /**
  * @description: Login page screens
 */
@@ -18,6 +19,7 @@ import CarouselPage from './CarouselPage';
 import QRCodePage from './QRCodePage';
 import LottiePage from './LottiePage';
 import FailingComponent from '@/components/FailingComponent';
+import SwiperPan from './CarouselPage/SwiperPan';
 
 const MianScreens = [
     {
@@ -56,7 +58,7 @@ const MianScreens = [
       component: Blur,
       options: {
         // presentation: 'transparentModal', // 半透明
-        // presentation: 'fullScreenModal', 
+        // presentation: 'fullScreenModal',
         title: '模糊',
       },
     },
@@ -79,6 +81,10 @@ const MianScreens = [
     {
       name: Main.CarouselPage,
       component: CarouselPage,
+    },
+    {
+      name: Main.SwiperPan,
+      component: SwiperPan,
     },
     {
       name: Main.QRCodePage,

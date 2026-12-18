@@ -1,7 +1,8 @@
+/* eslint-disable react-native/no-inline-styles */
 
-import { Button, Carousel } from '@ant-design/react-native'
-import React, { useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Button, Carousel } from '@ant-design/react-native';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 const CarouselPage = () => {
 
@@ -11,13 +12,13 @@ const CarouselPage = () => {
 
     const onHorizontalSelectedIndexChange = (index: number) => {
         /* tslint:disable: no-console */
-        console.log('horizontal change to', index)
+        console.log('horizontal change to', index);
         setSelectedIndex(index);
-      }
-      const onVerticalSelectedIndexChange = (index: number) =>{
+    };
+    const onVerticalSelectedIndexChange = (index: number) => {
         /* tslint:disable: no-console */
-        console.log('vertical change to', index)
-      }
+        console.log('vertical change to', index);
+    };
 
     return (
         <ScrollView style={{ paddingTop: 30 }}>
@@ -96,7 +97,7 @@ const CarouselPage = () => {
                 </Carousel>
                 <Button
                     onPress={() => {
-                        setAutoplay(!autoplay)
+                        setAutoplay(!autoplay);
                     }}>
                     {`Toggle autoplay ${autoplay ? 'true' : 'false'}`}
                 </Button>

@@ -12,6 +12,7 @@ export const Main = {
     Masked_View: 'main.Masked_View',
     ImagePickerPage: 'main.ImagePickerPage',
     CarouselPage: 'main.CarouselPage',
+    SwiperPan: 'main.SwiperPan',
     QRCodePage: 'main.QRCodePage',
     LottiePage: 'main.LottiePage',
     FailingComponent: 'main.FailingComponent',

@@ -1,12 +1,13 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { useNavigation, useRoute } from '@react-navigation/native';
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image, ScrollView, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Platform } from 'react-native';
 import { Main, Auth } from '@/pages/Launch/RouteConst';
 import { Toast } from '@ant-design/react-native';
 import Service from '@/services/request';
 
-const Home = (props: any) => {
+const Home = () => {
     const navigation = useNavigation<any>();
     const route = useRoute<any>();
     const { key } = route.params ?? {};
@@ -18,7 +19,7 @@ const Home = (props: any) => {
             Toast.info('敬请期待');
         }
 
-    }
+    };
 
     const getData = async () => {
         const loading = Toast.loading('加载中...');
@@ -28,19 +29,19 @@ const Home = (props: any) => {
             build: '100',
             channel: 'IOS',
             mobile: '',
-            token: ''
+            token: '',
         };
-       const res =  await Service.get(`/api/appConfig/listNew`, {
+       const res =  await Service.get('/api/appConfig/listNew', {
         params: params,
-        headers: {token: ''}
+        headers: {token: ''},
        });
        setTimeout(() => {
             Toast.remove(loading);
        }, 2000);
-       
+
        console.log(res);
-       
-    }
+
+    };
 
     return (
         <View style={styles.box}>
@@ -50,7 +51,7 @@ const Home = (props: any) => {
             <ScrollView
                 style={styles.Scroll}
                 horizontal={false}
-                contentContainerStyle={styles.contentStyle} 
+                contentContainerStyle={styles.contentStyle}
                 showsVerticalScrollIndicator={true}
             // onScroll={() => {}}
             // automaticallyAdjustContentInsets={false}
@@ -63,7 +64,6 @@ const Home = (props: any) => {
                 >
                     <Text style={styles.txt}>{'请求获取数据'}</Text>
                 </TouchableOpacity>
-        
                 {
                     [{ title: '跳转Login', key: Auth.Login },
                     { title: '跳转H5', key: Main.H5 },
@@ -74,6 +74,7 @@ const Home = (props: any) => {
                     { title: '跳转Masked', key: Main.Masked_View },
                     { title: '跳转ImagePicke', key: Main.ImagePickerPage },
                     { title: '跳转CarouselPage', key: Main.CarouselPage },
+                    { title: '跳转SwiperPan', key: Main.SwiperPan },
                     { title: '跳转QRCodePage', key: Main.QRCodePage },
                     { title: '跳转LottiePage', key: Main.LottiePage },
                     { title: '跳转瀑布流', key: null },
@@ -90,13 +91,13 @@ const Home = (props: any) => {
                             >
                                 <Text style={styles.txt}>{item.title}</Text>
                             </TouchableOpacity>
-                        )
+                        );
                     })
                 }
             </ScrollView>
         </View>
-    )
-}
+    );
+};
 
 const styles = StyleSheet.create({
     box: {
@@ -128,6 +129,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#0C59FF',
     },
-})
+});
 
 export default Home;
