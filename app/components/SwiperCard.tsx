@@ -5,6 +5,7 @@ import React, {
     useCallback,
     useEffect,
     useImperativeHandle,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -18,7 +19,6 @@ import {
     Text,
     View,
     ViewStyle,
-    LayoutChangeEvent,
 } from 'react-native';
 
 type SwipeDirection = 'left' | 'right' | 'top' | 'bottom';
@@ -80,6 +80,11 @@ export interface SwiperCardRef {
     goBackFromBottom: () => void;
     goBackFromLeft: () => void;
     goBackFromRight: () => void;
+}
+
+interface PendingBackAnimation {
+    offset: { x: number; y: number };
+    distance: number;
 }
 
 interface DeckState {
@@ -160,6 +165,8 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
     const touchStart = useRef(0);
     const mounted = useRef(true);
     const animating = useRef(false);
+    // goBack 先更新卡片栈，等新顶层卡片完成 commit 后再启动入场动画。
+    const pendingBackRef = useRef<PendingBackAnimation | null>(null);
 
     const [deck, setDeck] = useState<DeckState>(() => {
         const cards = toArray(props.children);
@@ -185,6 +192,8 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
 
     const resetCard = useCallback(() => {
         const current = propsRef.current;
+        drag.stopAnimation();
+        dragDistance.stopAnimation();
         Animated.parallel([
             Animated.timing(dragDistance, {
                 toValue: 0,
@@ -193,7 +202,6 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
             }),
             Animated.spring(drag, {
                 toValue: { x: 0, y: 0 },
-                // duration: current.duration,
                 useNativeDriver: current.useNativeDriver,
             }),
         ]).start();
@@ -228,20 +236,24 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
             animating.current = true;
             const animationDuration = duration ?? currentProps.duration;
 
-            Animated.spring(dragDistance, {
-                toValue: 220,
-                // duration: animationDuration,
-                useNativeDriver: currentProps.useNativeDriver,
-            }).start();
+            drag.stopAnimation();
+            dragDistance.stopAnimation();
 
-            Animated.timing(drag, {
-                toValue: {
-                    x: currentProps.horizontalSwipe ? x : 0,
-                    y: currentProps.verticalSwipe ? y : 0,
-                },
-                duration: animationDuration,
-                useNativeDriver: currentProps.useNativeDriver,
-            }).start(({ finished }) => {
+            Animated.parallel([
+                Animated.timing(dragDistance, {
+                    toValue: 220,
+                    duration: animationDuration,
+                    useNativeDriver: currentProps.useNativeDriver,
+                }),
+                Animated.timing(drag, {
+                    toValue: {
+                        x: currentProps.horizontalSwipe ? x : 0,
+                        y: currentProps.verticalSwipe ? y : 0,
+                    },
+                    duration: animationDuration,
+                    useNativeDriver: currentProps.useNativeDriver,
+                }),
+            ]).start(({ finished }) => {
                 animating.current = false;
                 if (!finished || !mounted.current) {
                     return;
@@ -293,56 +305,89 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
     );
 
     const goBack = useCallback((direction: SwipeDirection) => {
-            const currentProps = propsRef.current;
-            const currentDeck = deckRef.current;
-            const { cards, nextIndex, topCard } = currentDeck;
+        const currentProps = propsRef.current;
+        const currentDeck = deckRef.current;
+        const { cards, nextIndex, topCard } = currentDeck;
 
-            if (!cards.length || animating.current) { return; }
-            if (nextIndex - 3 < 0 && !currentProps.loop) { return; }
+        if (!cards.length || animating.current) {
+            return;
+        }
 
-            const previousIndex = modulo(nextIndex - 3, cards.length);
-            const newTopCard: CardKey = topCard === 'cardA' ? 'cardB' : 'cardA';
-            const nextDeck: DeckState = {
-                ...currentDeck,
-                topCard: newTopCard,
-                nextIndex: nextIndex - 1,
-                ...(topCard === 'cardA'
-                    ? { cardB: cards[previousIndex] ?? null }
-                    : { cardA: cards[previousIndex] ?? null }),
-            };
+        // nextIndex 指向下一张待显示卡片，因此上一张已滑走的卡片为 nextIndex - 3。
+        if (nextIndex - 3 < 0 && !currentProps.loop) {
+            return;
+        }
 
-            deckRef.current = nextDeck;
-            setDeck(nextDeck);
+        const previousIndex = modulo(nextIndex - 3, cards.length);
+        const newTopCard: CardKey = topCard === 'cardA' ? 'cardB' : 'cardA';
 
-            const offset =
-                direction === 'left'
-                    ? { x: -width, y: 0 }
-                    : direction === 'right'
-                        ? { x: width, y: 0 }
-                        : direction === 'top'
-                            ? { x: 0, y: -height }
-                            : { x: 0, y: height };
+        const nextDeck: DeckState = {
+            ...currentDeck,
+            topCard: newTopCard,
+            nextIndex: nextIndex - 1,
+            ...(topCard === 'cardA'
+                ? { cardB: cards[previousIndex] ?? null }
+                : { cardA: cards[previousIndex] ?? null }),
+        };
 
-            drag.setValue(offset);
-            dragDistance.setValue(
-                direction === 'left' || direction === 'right' ? width : height,
-            );
+        const offset =
+            direction === 'left'
+                ? { x: -width, y: 0 }
+                : direction === 'right'
+                    ? { x: width, y: 0 }
+                    : direction === 'top'
+                        ? { x: 0, y: -height }
+                        : { x: 0, y: height };
 
-            Animated.parallel([
-                Animated.spring(dragDistance, {
-                    toValue: 0,
-                    //   duration: currentProps.duration,
-                    useNativeDriver: currentProps.useNativeDriver,
-                }),
-                Animated.spring(drag, {
-                    toValue: { x: 0, y: 0 },
-                    //   duration: currentProps.duration,
-                    useNativeDriver: currentProps.useNativeDriver,
-                }),
-            ]).start();
-        },
-        [drag, dragDistance, height, width],
-    );
+        pendingBackRef.current = {
+            offset,
+            distance: direction === 'left' || direction === 'right' ? width : height,
+        };
+
+        // 中断可能尚未结束的手势/动画，避免旧动画覆盖回退动画。
+        drag.stopAnimation();
+        dragDistance.stopAnimation();
+        animating.current = true;
+
+        deckRef.current = nextDeck;
+        setDeck(nextDeck);
+    }, [drag, dragDistance, height, width]);
+
+    // useLayoutEffect 在新顶层卡片提交后、绘制前执行，确保 offset 应用到正确的卡片。
+    useLayoutEffect(() => {
+        const pending = pendingBackRef.current;
+        if (!pending) {
+            return;
+        }
+
+        pendingBackRef.current = null;
+        const currentProps = propsRef.current;
+        const animationDuration = currentProps.duration;
+
+        drag.stopAnimation();
+        dragDistance.stopAnimation();
+        drag.setValue(pending.offset);
+        dragDistance.setValue(pending.distance);
+
+        Animated.parallel([
+            Animated.timing(drag, {
+                toValue: { x: 0, y: 0 },
+                duration: animationDuration,
+                useNativeDriver: currentProps.useNativeDriver,
+            }),
+            Animated.timing(dragDistance, {
+                toValue: 0,
+                duration: animationDuration,
+                useNativeDriver: currentProps.useNativeDriver,
+            }),
+        ]).start(({ finished }) => {
+            if (mounted.current && finished) {
+                animating.current = false;
+            } else if (mounted.current) {
+                animating.current = false;
+            }
+        });
+    }, [deck.topCard, deck.nextIndex, drag, dragDistance]);
 
     useImperativeHandle(
         ref,
@@ -404,8 +449,10 @@ const SwiperCard = forwardRef<SwiperCardRef, SwiperCardProps>((props, ref) => {
         mounted.current = true;
         return () => {
             mounted.current = false;
+            drag.stopAnimation();
+            dragDistance.stopAnimation();
         };
-    }, []);
+    }, [drag, dragDistance]);
 
     const panResponder = useRef<ReturnType<typeof PanResponder.create> | null>(
         null,
