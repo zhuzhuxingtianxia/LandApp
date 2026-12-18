@@ -9,7 +9,7 @@ const SwiperPan = () => {
         <View style={{ flex: 1 }}>
             <SwiperCard
                 style={styles.content}
-                verticalSwipe={false}
+                verticalSwipe={true}
                 cardContainerStyle={{justifyContent: 'center', bottom: 0}}
                 renderNoMoreCards={() => <Text style={{ fontWeight: '700', fontSize: 18, color: 'gray' }}>No more cards :(</Text>}
                 ref={swiperRef}
@@ -19,7 +19,9 @@ const SwiperPan = () => {
                 {
                     ['A', 'B', 'C', 'D', 'E'].map((item, index) => {
                         return (
-                            <SwiperCardItem style={[styles.card, index % 2 === 0 ? styles.card1 : styles.card2]}
+                            <SwiperCardItem
+                                key={index}
+                                style={[styles.card, index % 2 === 0 ? styles.card1 : styles.card2]}
                                 onSwipedLeft={() => {
                                     console.log('onSwipedLeft:', item);
                                 }}
